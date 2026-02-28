@@ -1,0 +1,75 @@
+@import "leaflet/dist/leaflet.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f6f6ef;
+  --bg-soft: #efe9da;
+  --ink: #16212b;
+  --ink-soft: #566170;
+  --panel: rgba(255, 255, 255, 0.78);
+  --stroke: rgba(22, 33, 43, 0.13);
+  --brand: #bb4d00;
+  --brand-dark: #8c3a00;
+  --mint: #0e7d68;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(850px 420px at -10% -18%, #ffe8b8 0%, transparent 70%),
+    radial-gradient(900px 500px at 115% -10%, #ccecdf 0%, transparent 62%),
+    linear-gradient(180deg, #f9f6ef 0%, #f3eddf 100%);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.shell {
+  @apply mx-auto w-full max-w-[1200px] px-4 py-6 md:px-8 md:py-8;
+}
+
+.panel {
+  @apply rounded-2xl border p-5 md:p-6;
+  border-color: var(--stroke);
+  background: var(--panel);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 14px 36px rgba(13, 17, 23, 0.08);
+}
+
+.section-title {
+  @apply text-xl font-semibold md:text-2xl;
+}
+
+.section-subtitle {
+  @apply mt-1 text-sm;
+  color: var(--ink-soft);
+}
+
+.field-label {
+  @apply mb-1 block text-xs font-semibold uppercase tracking-wider;
+  color: var(--ink-soft);
+}
+
+.metric {
+  @apply rounded-xl border p-4;
+  border-color: var(--stroke);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.metric-value {
+  @apply mt-2 text-2xl font-semibold;
+}
+
+.map-frame {
+  @apply h-72 w-full overflow-hidden rounded-xl border;
+  border-color: var(--stroke);
+}

@@ -1,0 +1,81 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthed() { return request.auth != null; }
+    function role() { return request.auth.token.role; }
+    function isCitizen() { return isAuthed() && role() == 'CITIZEN'; }
+    function isWorker() { return isAuthed() && role() == 'WORKER'; }
+    function isOfficer() { return isAuthed() && role() == 'OFFICER'; }
+
+    match /users/{userId} {
+      allow read: if isOfficer() || (isAuthed() && request.auth.uid == userId);
+      allow write: if isOfficer() || (isAuthed() && request.auth.uid == userId);
+    }
+
+    match /wards/{wardId} {
+      allow read: if true;
+      allow write: if isOfficer();
+    }
+
+    match /issues/{issueId} {
+      allow create: if isCitizen();
+      allow read: if isOfficer()
+        || (isWorker() && resource.data.assignedTo == request.auth.uid)
+        || (isCitizen() && resource.data.createdBy == request.auth.uid);
+      allow update: if isOfficer()
+        || (isWorker() && resource.data.assignedTo == request.auth.uid
+          && request.resource.data.status in ["ACKNOWLEDGED", "IN_PROGRESS", "RESOLVED"])
+        || (isCitizen() && resource.data.createdBy == request.auth.uid
+          && request.resource.data.status == "REOPENED");
+      allow delete: if false;
+
+      match /evidence/{evidenceId} {
+        allow create: if isOfficer()
+          || (isWorker() && get(/databases/$(database)/documents/issues/$(issueId)).data.assignedTo == request.auth.uid)
+          || (isCitizen() && get(/databases/$(database)/documents/issues/$(issueId)).data.createdBy == request.auth.uid);
+        allow read: if isOfficer()
+          || (isWorker() && get(/databases/$(database)/documents/issues/$(issueId)).data.assignedTo == request.auth.uid)
+          || (isCitizen() && get(/databases/$(database)/documents/issues/$(issueId)).data.createdBy == request.auth.uid);
+        allow update, delete: if false;
+      }
+
+      match /actions/{actionId} {
+        allow create: if isOfficer() || isWorker() || isCitizen();
+        allow read: if isOfficer()
+          || (isWorker() && get(/databases/$(database)/documents/issues/$(issueId)).data.assignedTo == request.auth.uid)
+          || (isCitizen() && get(/databases/$(database)/documents/issues/$(issueId)).data.createdBy == request.auth.uid);
+        allow update, delete: if false;
+      }
+    }
+
+    match /slaConfigs/{issueType} {
+      allow read: if isOfficer();
+      allow write: if isOfficer();
+    }
+
+    match /escalations/{escId} {
+      allow read: if isOfficer();
+      allow write: if isOfficer();
+    }
+
+    match /assets/{assetId} {
+      allow read: if isOfficer();
+      allow write: if isOfficer();
+    }
+
+    match /rewards/{userId}/ledger/{entryId} {
+      allow read: if isOfficer() || (isAuthed() && request.auth.uid == userId);
+      allow write: if isOfficer();
+    }
+
+    match /aggregates/wardDaily/entries/{entryId} {
+      allow read: if true;
+      allow write: if isOfficer();
+    }
+
+    match /integrations/inbound/messages/{messageId} {
+      allow read: if isOfficer();
+      allow write: if false;
+    }
+  }
+}

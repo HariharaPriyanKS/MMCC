@@ -1,0 +1,19 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isAuthed() { return request.auth != null; }
+    function role() { return request.auth.token.role; }
+    function isOfficer() { return isAuthed() && role() == 'OFFICER'; }
+    function isWorker() { return isAuthed() && role() == 'WORKER'; }
+    function isCitizen() { return isAuthed() && role() == 'CITIZEN'; }
+
+    match /issues/{issueId}/{fileName} {
+      allow read: if isOfficer()
+        || (isWorker() && firestore.get(/databases/(default)/documents/issues/$(issueId)).data.assignedTo == request.auth.uid)
+        || (isCitizen() && firestore.get(/databases/(default)/documents/issues/$(issueId)).data.createdBy == request.auth.uid);
+      allow write: if isOfficer()
+        || (isWorker() && firestore.get(/databases/(default)/documents/issues/$(issueId)).data.assignedTo == request.auth.uid)
+        || (isCitizen() && firestore.get(/databases/(default)/documents/issues/$(issueId)).data.createdBy == request.auth.uid);
+    }
+  }
+}

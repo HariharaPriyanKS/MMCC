@@ -1,0 +1,42 @@
+{
+  "name": "madurai-clean-city",
+  "private": true,
+  "packageManager": "pnpm@9.0.0",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "emulators:clean": "powershell -ExecutionPolicy Bypass -File scripts/killEmulatorPorts.ps1",
+    "firebase:emulators": "pnpm emulators:clean && firebase emulators:start --project demo-mcc --only auth,firestore,functions,storage",
+    "seed": "tsx scripts/seed.ts",
+    "emulators:seed": "pnpm emulators:clean && firebase emulators:exec --project demo-mcc --only auth,firestore,functions,storage \"pnpm seed\"",
+    "set-claims": "tsx scripts/setClaims.ts"
+  },
+  "dependencies": {
+    "clsx": "2.1.1",
+    "firebase": "10.12.2",
+    "idb": "8.0.0",
+    "leaflet": "1.9.4",
+    "next": "14.2.3",
+    "next-pwa": "5.6.0",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "react-leaflet": "4.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.29",
+    "@types/leaflet": "1.9.8",
+    "@types/react": "19.2.14",
+    "autoprefixer": "10.4.19",
+    "eslint": "8.57.0",
+    "eslint-config-next": "14.2.3",
+    "firebase-admin": "12.1.0",
+    "firebase-tools": "15.8.0",
+    "postcss": "8.4.38",
+    "tailwindcss": "3.4.7",
+    "tsx": "4.15.0",
+    "typescript": "5.4.5"
+  }
+}

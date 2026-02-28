@@ -1,0 +1,21 @@
+{
+  "name": "mcc-functions",
+  "main": "lib/index.js",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "lint": "eslint",
+    "serve": "firebase emulators:start --only functions",
+    "deploy": "firebase deploy --only functions"
+  },
+  "engines": {
+    "node": "20"
+  },
+  "dependencies": {
+    "firebase-admin": "12.1.0",
+    "firebase-functions": "4.6.0"
+  },
+  "devDependencies": {
+    "typescript": "5.4.5"
+  }
+}

@@ -14,7 +14,6 @@
 
 2. Create `.env.local`
 ```
-NEXT_PUBLIC_FIREBASE_API_KEY=AIzaSyAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=demo-mcc.firebaseapp.com
 NEXT_PUBLIC_FIREBASE_PROJECT_ID=demo-mcc
 NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=demo-mcc.appspot.com
@@ -102,4 +101,5 @@ If ports get blocked by stale processes, run `pnpm emulators:clean`.
 - Add verified device-based rate limits
 - Validate geolocation with trusted map provider
 - Add notification channels (SMS/WhatsApp)
+
 
